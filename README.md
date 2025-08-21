@@ -1,70 +1,102 @@
-# Getting Started with Create React App
+# Student Exam Module
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A full-stack web application for managing online exams, built with React (frontend) and Node.js/Express/MongoDB (backend). Supports user registration, authentication, exam creation (admin), taking exams, and viewing results.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## Features
 
-### `npm start`
+- **User Authentication:** Register, login, JWT-based session.
+- **Admin Panel:** Create exams, add questions.
+- **Exam Management:** List available exams, view instructions, take exams with timer and autosave.
+- **Question Types:** Multiple choice (extendable).
+- **Exam Attempt:** Save answers, flag questions, submit exam.
+- **Results:** View score and detailed breakdown.
+- **Profile:** View user info and exam history.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+---
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Tech Stack
 
-### `npm test`
+- **Frontend:** React, Tailwind CSS, Axios, React Router
+- **Backend:** Node.js, Express, MongoDB (Mongoose), JWT, Zod validation
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+---
 
-### `npm run build`
+## Getting Started
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Prerequisites
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+- Node.js & npm
+- MongoDB
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### Installation
 
-### `npm run eject`
+1. **Clone the repository:**
+   ```
+   git clone <repo-url>
+   cd exam
+   ```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+2. **Install dependencies:**
+   - Backend:
+     ```
+     cd server
+     npm install
+     ```
+   - Frontend:
+     ```
+     cd ../client
+     npm install
+     ```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+3. **Configure environment variables:**
+   - Copy `.env.example` to `.env` in `server/` and set your MongoDB URI and JWT secret.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+4. **Run the backend:**
+   ```
+   npm start
+   ```
 
-## Learn More
+5. **Run the frontend:**
+   ```
+   cd ../client
+   npm start
+   ```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+---
 
-### Code Splitting
+## Usage
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+- **Register/Login:** Users can sign up and log in.
+- **Admin Login:** Use seeded admin credentials to access exam creation.
+- **Create Exam:** Admins can create exams and add questions.
+- **Take Exam:** Users can attempt available exams.
+- **View Results:** After submission, users see their scores and breakdown.
 
-### Analyzing the Bundle Size
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## Folder Structure
 
-### Making a Progressive Web App
+```
+exam/
+  client/    # React frontend
+  server/    # Node.js backend
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+---
 
-### Advanced Configuration
+## API Endpoints (Backend)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+- `POST /api/auth/register` — Register user
+- `POST /api/auth/login` — Login user
+- `GET /api/exams` — List exams
+- `POST /api/exams` — Create exam (admin only)
+- `POST /api/exams/:id/questions` — Add questions (admin only)
+- `POST /api/attempts/start` — Start exam attempt
+- `POST /api/attempts/:id/submit` — Submit answers
+- `GET /api/results/:id` — Get result
 
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+---
